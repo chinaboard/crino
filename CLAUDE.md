@@ -43,7 +43,7 @@ make flash BOARD=supermini-c3 PORT=/dev/cu.usbmodem101
 make monitor
 ```
 
-Builds run inside `espressif/idf:v6.0.1` Docker. Flash + monitor run on
+Builds run inside `espressif/idf:v6.0.3` Docker. Flash + monitor run on
 the host with `espflash`. Two boards ship: `supermini-c3` (plain GPIO
 LED via PWM on GPIO8) and `supermini-c6` (WS2812 RGB on GPIO8). Add a
 new board by dropping `boards/<name>.mk` — no Makefile edit needed.

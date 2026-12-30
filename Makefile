@@ -1,6 +1,6 @@
 # crino — ESP32-C3/C6 firmware template (WiFi/OTA/Web UI chassis)
 #
-# Build runs inside espressif/idf:v6.0.1 (Docker), since macOS Docker can't
+# Build runs inside espressif/idf:v6.0.3 (Docker), since macOS Docker can't
 # pass through USB. Flash/monitor run on the host with espflash, which talks
 # to /dev/cu.usbmodem101 directly.
 #
@@ -19,7 +19,7 @@
 
 PORT       ?= /dev/cu.usbmodem101
 BAUD       ?= 921600
-IDF_IMAGE  ?= espressif/idf:v6.0.1
+IDF_IMAGE  ?= espressif/idf:v6.0.3
 PROJECT    ?= crino
 BOARD      ?= supermini-c6
 
@@ -167,6 +167,7 @@ version-stamp:
 	fi
 
 build: version-stamp
+	@[ -f "$(SDKCONFIG)" ] || touch "$(SDKCONFIG)"
 	$(DOCKER_RUN) idf.py -B $(BUILD_DIR) -DSDKCONFIG=$(SDKCONFIG) $(EXTRA_CMAKE) reconfigure build
 
 flash:

@@ -65,7 +65,7 @@ jobs:
           cp $BD/partition_table/partition-table.bin   "release/partition-table-${BOARD}.bin"
           cp $BD/ota_data_initial.bin                  "release/ota_data_initial-${BOARD}.bin"
           docker run --rm -v "$PWD:/project" -w /project \
-            espressif/idf:v6.0.1 \
+            espressif/idf:v6.0.3 \
             python -m esptool --chip $IDF_TARGET merge-bin -o "release/crino-merged-${BOARD}-${FULL_VER}.bin" \
               0x0      $BD/bootloader/bootloader.bin \
               0x8000   $BD/partition_table/partition-table.bin \

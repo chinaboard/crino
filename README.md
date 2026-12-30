@@ -72,7 +72,7 @@ make flash BOARD=supermini-c3 PORT=/dev/cu.usbmodem101
 make monitor
 ```
 
-Build runs inside `espressif/idf:v6.0.1` Docker; flash/monitor run on the host
+Build runs inside `espressif/idf:v6.0.3` Docker; flash/monitor run on the host
 with `espflash` (`brew install espflash`).
 
 ### Skipping the SoftAP wizard for development

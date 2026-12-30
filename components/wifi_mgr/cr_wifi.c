@@ -264,10 +264,9 @@ static esp_err_t start_sta(void)
     wifi_config_t cfg = { 0 };
     strncpy((char *)cfg.sta.ssid,     ssid, sizeof(cfg.sta.ssid) - 1);
     strncpy((char *)cfg.sta.password, pass, sizeof(cfg.sta.password) - 1);
-    // PMF capable lets us auto-pick SAE on WPA2/3 mixed APs. We hit a
-    // U7-Pro Wi-Fi 7 AP where pure WPA2 (no SAE) silently fails the EAPOL
-    // 4-way handshake; with PMF capable + SAE we go through cleanly.
-    // required=false so we still join old WPA2-only APs.
+    // PMF capable lets us auto-pick SAE on WPA2/3 mixed APs; required=false
+    // keeps WPA2-only APs working (requires CONFIG_MBEDTLS_SHA1_C=y in
+    // sdkconfig.defaults so IDF 6.x PSA_ALG_SHA_1 can compute WPA2 PBKDF2/MIC).
     cfg.sta.pmf_cfg.capable  = true;
     cfg.sta.pmf_cfg.required = false;
 
